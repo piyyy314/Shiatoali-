@@ -68,6 +68,7 @@ defmodule BlockScoutWeb.API.V2.StatsController do
         {:error, :disabled} -> 0
         %Duration{} = duration -> Duration.to_milliseconds(duration)
       end
+
     secondary_coin_exchange_rate = Market.get_secondary_coin_exchange_rate()
 
     transaction_stats = Helper.get_transaction_stats()
