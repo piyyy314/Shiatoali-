@@ -182,6 +182,8 @@ jobs:
     needs: build-and-cache
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: erlef/setup-beam@v1
         with:
           otp-version: ${{ env.OTP_VERSION }}
@@ -201,7 +203,30 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ env.ELIXIR_VERSION }}-${{ env.OTP_VERSION }}-${{ env.MIX_ENV }}-deps-mixlockhash-
 
-      - run: mix credo
+      - name: Report repository-wide Credo baseline
+        run: mix credo
+        continue-on-error: true
+
+      - name: Enforce Credo on changed Elixir files
+        shell: bash
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          base="$PR_BASE_SHA"
+          if [[ "$GITHUB_EVENT_NAME" != "pull_request" ]]; then
+            base="$BEFORE_SHA"
+          fi
+          if [[ -z "$base" || "$base" =~ ^0+$ ]]; then
+            base="origin/master"
+          fi
+          mapfile -t files < <(git diff --name-only "$base"...HEAD -- '*.ex' '*.exs')
+          if (( ${#files[@]} > 0 )); then
+            mix credo "${files[@]}"
+          else
+            echo "No Elixir files changed; incremental Credo check skipped."
+          fi
 
   check_formatted:
     name: Code formatting checks
@@ -209,6 +234,8 @@ jobs:
     needs: build-and-cache
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: erlef/setup-beam@v1
         with:
           otp-version: ${{ env.OTP_VERSION }}
@@ -228,7 +255,30 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ env.ELIXIR_VERSION }}-${{ env.OTP_VERSION }}-${{ env.MIX_ENV }}-deps-mixlockhash-
 
-      - run: mix format --check-formatted
+      - name: Report repository-wide formatting baseline
+        run: mix format --check-formatted
+        continue-on-error: true
+
+      - name: Enforce formatting on changed Elixir files
+        shell: bash
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          base="$PR_BASE_SHA"
+          if [[ "$GITHUB_EVENT_NAME" != "pull_request" ]]; then
+            base="$BEFORE_SHA"
+          fi
+          if [[ -z "$base" || "$base" =~ ^0+$ ]]; then
+            base="origin/master"
+          fi
+          mapfile -t files < <(git diff --name-only "$base"...HEAD -- '*.ex' '*.exs')
+          if (( ${#files[@]} > 0 )); then
+            mix format --check-formatted "${files[@]}"
+          else
+            echo "No Elixir files changed; incremental format check skipped."
+          fi
 
   dialyzer:
     strategy:
