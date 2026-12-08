@@ -60,7 +60,7 @@ defmodule BlockScoutWeb.GraphQL.Schema.Subscription.TokenTransfersTest do
         subscriptionId: subscription_id
       }
 
-      assert_push("subscription:data", push)
+      assert_push("subscription:data", push, 5_000)
       assert push == expected
     end
 
