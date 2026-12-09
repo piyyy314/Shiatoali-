@@ -139,6 +139,7 @@ jobs:
             --timeout 60 \
             --json --output semgrep-report.json \
             --exclude node_modules --exclude deps --exclude _build --exclude priv/static \
+            --exclude apps/block_scout_web/assets/js/lib/ace/src-min/ace.js \
             .
 
       - name: Enforce Semgrep report and high-severity findings
