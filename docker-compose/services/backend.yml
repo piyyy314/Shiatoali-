@@ -12,6 +12,10 @@ services:
       - 'host.docker.internal:host-gateway'
     env_file:
       -  ../envs/common-blockscout.env
+    environment:
+      DATABASE_URL: "postgresql://blockscout:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in docker-compose/.env}@db:5432/blockscout"
+      SECRET_KEY_BASE: "${SECRET_KEY_BASE:?Set SECRET_KEY_BASE in docker-compose/.env}"
+      RELEASE_COOKIE: "${RELEASE_COOKIE:?Set RELEASE_COOKIE in docker-compose/.env}"
     volumes:
       - ./logs/:/app/logs/
       - ./dets/:/app/dets/

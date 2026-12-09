@@ -12,5 +12,7 @@ services:
       - 'host.docker.internal:host-gateway'
     env_file:
       -  ../envs/common-nft-media-handler.env
+    environment:
+      RELEASE_COOKIE: "${RELEASE_COOKIE:?Set RELEASE_COOKIE in docker-compose/.env}"
     volumes:
       - ./logs/:/app/logs/
