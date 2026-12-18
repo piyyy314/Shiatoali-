@@ -8,6 +8,21 @@ Runs Blockscout locally in Docker containers with [docker-compose](https://githu
 - Docker-compose 2.x.x+
 - Running Ethereum JSON RPC client
 
+## Required local secrets
+
+Before starting the stack, create a private Compose environment file and generate fresh values:
+
+```bash
+cp .env.example .env
+openssl rand -hex 32   # use for POSTGRES_PASSWORD
+openssl rand -base64 48 | tr -d '\\n'   # use for SECRET_KEY_BASE
+openssl rand -hex 32   # use for RELEASE_COOKIE
+```
+
+Put each generated value in `.env`. The Compose files now require these values and will fail closed if they are missing. The local `.env` file is ignored by Git; do not commit it.
+
+For an existing database volume, changing `POSTGRES_PASSWORD` in `.env` does not rotate the PostgreSQL role automatically. Update the role inside PostgreSQL with the new password, then keep the same value in `.env` and restart the backend. If the previously committed values were ever used outside a disposable local stack, treat them as compromised and rotate the database password, Phoenix `SECRET_KEY_BASE`, and Erlang release cookie in every live environment. Removing them from the current files does not erase Git history.
+
 ## Building Docker containers from source
 
 **Note**: in all below examples, you can use `docker compose` instead of `docker-compose`, if compose v2 plugin is installed in Docker.

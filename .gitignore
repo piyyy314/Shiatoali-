@@ -77,3 +77,7 @@ tasks_in_progress
 /temp
 
 openapi.yaml
+
+# Local Docker Compose secrets
+/docker-compose/.env
+!/docker-compose/.env.example
