@@ -1,3 +1,17 @@
+# ⛓️ SHIATOALI // BLOCKSCOUT EXPLORER WORKSPACE
+
+**EVM CHAIN EXPLORATION · TRANSACTION INSPECTION · DOWNSTREAM ENGINEERING**
+
+[![Blockscout CI](https://github.com/piyyy314/Shiatoali-/actions/workflows/config.yml/badge.svg?branch=master)](https://github.com/piyyy314/Shiatoali-/actions/workflows/config.yml)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg?style=for-the-badge)](LICENSE)
+
+*Downstream Blockscout workspace. The upstream project identity, documentation, and GPL-3.0 attribution are preserved below.*
+
+**CI boundary:** this badge reports this repository's workflow, not the upstream Blockscout project. Its large multi-chain matrix and security jobs must be assessed on the exact commit and branch.
+
+
+---
+
 <h1 align="center">Blockscout</h1>
 <p align="center">Blockchain Explorer for inspecting and analyzing EVM Chains.</p>
 <div align="center">
