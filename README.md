@@ -1,5 +1,3 @@
-<div align="center">
-
 # ⛓️ SHIATOALI // BLOCKSCOUT EXPLORER WORKSPACE
 
 **EVM CHAIN EXPLORATION · TRANSACTION INSPECTION · DOWNSTREAM ENGINEERING**
@@ -11,7 +9,6 @@
 
 **CI boundary:** this badge reports this repository's workflow, not the upstream Blockscout project. Its large multi-chain matrix and security jobs must be assessed on the exact commit and branch.
 
-</div>
 
 ---
 
